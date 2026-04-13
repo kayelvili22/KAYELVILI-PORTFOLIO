@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kayelvili A/P Thambiraja — Multimedia Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender: #c8b8e8;
+    --lavender-light: #e8dff5;
+    --lavender-pale: #f4f0fc;
+    --mint: #b2ddd4;
+    --mint-light: #d6f0eb;
+    --peach: #f5c9b3;
+    --peach-light: #fde8da;
+    --rose: #f0b8c8;
+    --rose-light: #fde4ed;
+    --gold: #e8c97a;
+    --gold-light: #fdf3d6;
+    --sky: #b8d8f0;
+    --sky-light: #e0f0fb;
+    --cream: #faf7f2;
+    --cream-warm: #f5f0e8;
+    --black: #0d0d0d;
+    --charcoal: #1e1e1e;
+    --dark-gray: #333333;
+    --mid-gray: #666666;
+    --light-gray: #aaaaaa;
+    --border: rgba(13,13,13,0.1);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* SPARKLE PARTICLES */
+  .sparkle-field { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .sparkle { position:absolute; border-radius:50%; animation:sparkleFly linear infinite; opacity:0; }
+  @keyframes sparkleFly {
+    0% { opacity:0; transform:translateY(0) scale(0); }
+    10% { opacity:1; transform:translateY(-20px) scale(1); }
+    90% { opacity:0.6; }
+    100% { opacity:0; transform:translateY(-120px) scale(0.3); }
+  }
+
+  /* COLOUR ORBS BACKGROUND */
+  .orb { position:fixed; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:0; animation:orbDrift ease-in-out infinite; }
+  @keyframes orbDrift { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(30px,-40px) scale(1.1);} 66%{transform:translate(-20px,20px) scale(0.95);} }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.1rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,247,242,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s ease;
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; letter-spacing: 0.02em; color: var(--black); text-decoration: none; }
+  .nav-logo span { color: var(--mid-gray); font-style: italic; }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a { font-family: var(--font-body); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark-gray); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--black); }
+  .nav-cta { font-family: var(--font-mono); font-size: 0.73rem; padding: 0.5rem 1.1rem; border: 1.5px solid var(--black); border-radius: 2px; text-decoration: none; color: var(--black); transition: all 0.2s; }
+  .nav-cta:hover { background: var(--black); color: var(--cream); }
+
+  /* SECTIONS */
+  section { padding: 7rem 3rem; position:relative; z-index:1; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* HERO */
+  #hero { min-height: 100vh; padding-top: 5.5rem; padding-bottom: 0; position: relative; background: var(--cream); overflow: hidden; }
+  .hero-bg-shape { position: absolute; top: -10%; right: -8%; width: 55vw; height: 80vh; background: linear-gradient(135deg, var(--lavender-pale) 0%, var(--mint-light) 60%, var(--peach-light) 100%); border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; opacity: 0.7; animation: floatShape 8s ease-in-out infinite; pointer-events: none; }
+  .hero-bg-dot { position: absolute; bottom: 12%; left: 3%; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, var(--rose-light) 0%, var(--mint-light) 50%, transparent 70%); opacity: 0.5; pointer-events: none; animation: floatShape 10s ease-in-out infinite reverse; }
+  .hero-bg-dot2 { position: absolute; top: 30%; left: 40%; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, var(--gold-light) 0%, transparent 70%); opacity: 0.4; pointer-events: none; animation: floatShape 12s ease-in-out infinite; }
+  @keyframes floatShape { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(3deg); } }
+  .hero-split { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 400px; align-items: stretch; min-height: calc(100vh - 5.5rem); }
+
+  .hero-left { padding: 3.5rem 3rem 4rem 0; display: flex; flex-direction: column; justify-content: center; }
+  .hero-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-eyebrow::before { content:''; width:30px; height:1px; background:var(--mid-gray); }
+  .hero-name { font-family: var(--font-display); font-size: clamp(3rem, 5vw, 5.8rem); font-weight: 300; line-height: 1.04; letter-spacing: -0.01em; color: var(--black); margin-bottom: 0.4rem; }
+  .hero-name em { font-style: italic; color: var(--mid-gray); }
+  .hero-title { font-family: var(--font-display); font-size: clamp(1rem,1.8vw,1.55rem); font-weight: 300; font-style: italic; color: var(--mid-gray); margin-bottom: 1.4rem; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.8rem; }
+  .tag-pill { background:var(--lavender); color:var(--charcoal); padding:0.22rem 0.75rem; border-radius:20px; font-size:0.73rem; font-weight:500; transition:transform 0.2s, box-shadow 0.2s; }
+  .tag-pill:hover { transform:translateY(-3px); box-shadow:0 6px 16px rgba(200,184,232,0.5); }
+  .tag-pill.mint { background:var(--mint); }
+  .tag-pill.mint:hover { box-shadow:0 6px 16px rgba(178,221,212,0.5); }
+  .tag-pill.peach { background:var(--peach); }
+  .tag-pill.peach:hover { box-shadow:0 6px 16px rgba(245,201,179,0.5); }
+
+  .bio-card { background: rgba(255,255,255,0.72); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.7rem; margin-bottom: 1.8rem; position: relative; overflow: hidden; }
+  .bio-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background: linear-gradient(to bottom, var(--lavender), var(--mint), var(--peach)); border-radius: 3px 0 0 3px; }
+  .bio-card p { font-size:0.93rem; line-height:1.78; color:var(--dark-gray); }
+  .bio-card strong { color:var(--black); }
+
+  .skill-row-label { display:block; font-family:var(--font-mono); font-size:0.63rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-gray); margin-bottom:0.45rem; margin-top:1rem; }
+  .skill-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.2rem; }
+  .skill-chip { font-family:var(--font-body); font-size:0.76rem; padding:0.32rem 0.8rem; border-radius:20px; transition:all 0.2s; }
+  .skill-chip.purple { background:var(--lavender); color:var(--charcoal); }
+  .skill-chip.teal { background:var(--mint); color:var(--charcoal); }
+  .skill-chip.peach { background:var(--peach); color:var(--charcoal); }
+  .skill-chip.rose { background:var(--rose); color:var(--charcoal); }
+  .skill-chip.outline { border:1px solid var(--border); color:var(--dark-gray); }
+  .skill-chip:hover { transform:translateY(-2px); }
+
+  .tools-grid { display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.45rem; }
+  .tool-chip { font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.65rem; background:var(--cream-warm); border:1px solid var(--border); border-radius:2px; color:var(--dark-gray); display:flex; align-items:center; gap:0.3rem; transition:all 0.2s; }
+  .tool-chip:hover { background:var(--lavender-light); transform:translateY(-1px); }
+  .tool-chip .lvl { color:var(--light-gray); font-size:0.56rem; }
+
+  .strengths-mini { display:grid; grid-template-columns:1fr 1fr; gap:0.38rem; margin-top:0.45rem; }
+  .str-item { display:flex; align-items:center; gap:0.42rem; font-size:0.78rem; color:var(--dark-gray); }
+  .str-item::before { content:''; width:5px; height:5px; background:var(--lavender); border-radius:50%; flex-shrink:0; }
+
+  .int-tags { display:flex; flex-wrap:wrap; gap:0.38rem; margin-top:0.45rem; }
+  .int-tag { font-size:0.76rem; padding:0.28rem 0.75rem; border:1.5px solid var(--mint); border-radius:2px; color:var(--dark-gray); background:var(--mint-light); transition:all 0.2s; }
+  .int-tag:hover { background:var(--mint); transform:translateY(-2px); }
+
+  .hero-actions { display:flex; gap:1rem; align-items:center; margin-top:1.8rem; }
+  .btn-primary { font-family:var(--font-mono); font-size:0.76rem; padding:0.82rem 1.7rem; background:var(--black); color:var(--cream); text-decoration:none; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; transition:all 0.25s; }
+  .btn-primary:hover { background:var(--charcoal); transform:translateY(-2px); box-shadow:0 8px 24px rgba(13,13,13,0.25); }
+  .btn-secondary { font-family:var(--font-mono); font-size:0.76rem; padding:0.82rem 1.7rem; border:1.5px solid var(--black); color:var(--black); text-decoration:none; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; transition:all 0.25s; }
+  .btn-secondary:hover { background:var(--lavender-light); transform:translateY(-2px); }
+
+  /* RIGHT COLUMN */
+  .hero-right { background: linear-gradient(160deg, var(--lavender-pale) 0%, var(--mint-light) 50%, var(--peach-light) 100%); border-left:1px solid var(--border); padding:5rem 2rem 3rem; display:flex; flex-direction:column; gap:1.2rem; }
+  .photo-frame { width:100%; aspect-ratio:3/4; max-height:360px; border-radius:6px; overflow:hidden; position:relative; background:linear-gradient(140deg,var(--lavender) 0%,var(--mint) 100%); display:flex; align-items:center; justify-content:center; box-shadow:0 18px 55px rgba(0,0,0,0.12); flex-shrink:0; }
+  .photo-frame img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+
+  .reel-card { background:var(--black); border-radius:6px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.15); flex-shrink:0; }
+  .reel-embed { width:100%; height:240px; position:relative; overflow:hidden; }
+  .reel-embed iframe { width:100%; height:100%; border:none; display:block; }
+  .reel-info { padding:0.75rem 1rem; display:flex; align-items:center; justify-content:space-between; }
+  .reel-info span { font-family:var(--font-mono); font-size:0.65rem; color:var(--light-gray); letter-spacing:0.1em; }
+  .reel-dot { width:6px; height:6px; background:#e74c3c; border-radius:50%; animation:blink 1.4s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .location-strip { display:flex; align-items:center; gap:0.5rem; font-family:var(--font-mono); font-size:0.63rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid-gray); margin-top:auto; padding-top:1rem; border-top:1px solid var(--border); }
+  .loc-dot { width:6px; height:6px; background:var(--mint); border-radius:50%; animation:blink 2s infinite; }
+
+  /* DIVIDER */
+  .divider { height:1px; background:linear-gradient(to right,transparent,var(--border),var(--lavender),var(--mint),var(--peach),var(--border),transparent); margin:0 3rem; position:relative; z-index:1; }
+
+  /* SECTION HEADERS */
+  .section-label { font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-gray); margin-bottom:0.5rem; }
+  .section-title { font-family:var(--font-display); font-size:clamp(2rem,4vw,3.6rem); font-weight:300; line-height:1.1; color:var(--black); margin-bottom:3rem; }
+  .section-title em { font-style:italic; color:var(--mid-gray); }
+
+  /* PROJECTS */
+  #projects { background:var(--cream); }
+  .cat-heading { display:flex; align-items:center; gap:1rem; margin-bottom:2rem; margin-top:4rem; }
+  .cat-heading:first-of-type { margin-top:0; }
+  .cat-heading h3 { font-family:var(--font-display); font-size:1.55rem; font-weight:400; font-style:italic; white-space:nowrap; }
+  .cat-line { flex:1; height:1px; background:linear-gradient(to right,var(--border),transparent); }
+  .cat-badge { font-family:var(--font-mono); font-size:0.63rem; letter-spacing:0.12em; text-transform:uppercase; padding:0.28rem 0.75rem; border-radius:20px; white-space:nowrap; }
+  .badge-lavender { background:var(--lavender); color:var(--charcoal); }
+  .badge-mint { background:var(--mint); color:var(--charcoal); }
+  .badge-cream { background:var(--cream-warm); border:1px solid var(--border); color:var(--mid-gray); }
+  .badge-dark { background:var(--charcoal); color:var(--cream); }
+  .badge-gold { background:linear-gradient(135deg,#c9a84c,#e8c97a); color:#1a1200; }
+  .badge-peach { background:var(--peach); color:var(--charcoal); }
+  .badge-rose { background:var(--rose); color:var(--charcoal); }
+
+  .cat-note { font-size:0.85rem; color:var(--mid-gray); line-height:1.65; margin-bottom:1.6rem; padding:1rem 1.2rem; background:rgba(255,255,255,0.6); border:1px solid var(--border); border-radius:6px; border-left:3px solid var(--mint); }
+
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:2rem; }
+  .projects-grid.wide { grid-template-columns:1fr 1fr; }
+  .projects-grid.three { grid-template-columns:repeat(3,1fr); }
+
+  .project-card { background:#fff; border-radius:6px; overflow:hidden; border:1px solid var(--border); transition:transform 0.3s,box-shadow 0.3s; cursor:pointer; }
+  .project-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,0.1); }
+  .project-card.featured { grid-column:span 2; }
+
+  /* VIDEO THUMB */
+  .video-thumb { width:100%; aspect-ratio:16/9; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .video-thumb iframe { position:absolute; inset:0; width:100%; height:100%; border:none; z-index:1; display:none; }
+  .video-thumb iframe.active { display:block; }
+  .vt-thumb-overlay { position:absolute; inset:0; z-index:3; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity 0.35s ease; }
+  .vt-thumb-overlay.hidden { opacity:0; pointer-events:none; z-index:0; }
+  .vt-thumb-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .vt-thumb-overlay::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.08) 100%); }
+  .play-btn { position:relative; z-index:4; width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 28px rgba(0,0,0,0.4); transition:transform 0.2s, background 0.2s; }
+  .vt-thumb-overlay:hover .play-btn { transform:scale(1.12); background:#fff; }
+  .play-btn svg { width:22px; height:22px; fill:var(--black); margin-left:3px; }
+
+  .vt-bg-1 { background:linear-gradient(135deg,#2d1b69 0%,#5a3e9b 50%,#c8b8e8 100%); }
+  .vt-bg-2 { background:linear-gradient(135deg,#0d2137 0%,#1a4a6b 50%,#b2ddd4 100%); }
+  .vt-bg-3 { background:linear-gradient(135deg,#1a0a2e 0%,#6b2fa0 50%,#c8b8e8 100%); }
+  .vt-bg-4 { background:linear-gradient(135deg,#0a1628 0%,#1e3a5f 50%,#b2ddd4 100%); }
+  .vt-bg-5 { background:linear-gradient(135deg,#1f0a3a 0%,#7b2d8b 50%,#f4c2d8 100%); }
+  .vt-bg-6 { background:linear-gradient(135deg,#0f2027 0%,#203a43 50%,#2c5364 100%); }
+  .vt-bg-7 { background:linear-gradient(135deg,#2b0a3d 0%,#5e1a6b 50%,#c8b8e8 100%); }
+  .vt-bg-8 { background:linear-gradient(135deg,#0a2818 0%,#1a5e3a 50%,#b2ddd4 100%); }
+  .vt-bg-econtent { background:linear-gradient(135deg,#0a1f2e 0%,#0d4a5a 40%,#1a9e8e 75%,#b2ddd4 100%); }
+  .vt-bg-travel { background:linear-gradient(135deg,#0d1b3e 0%,#1a3a6e 35%,#c17d2a 70%,#e8c97a 100%); }
+
+  .vt-overlay { position:absolute; inset:0; background:repeating-linear-gradient(-45deg,transparent,transparent 15px,rgba(255,255,255,0.03) 15px,rgba(255,255,255,0.03) 16px); pointer-events:none; z-index:2; }
+  .vt-label { position:absolute; bottom:0.7rem; left:0.7rem; font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.75); background:rgba(0,0,0,0.35); padding:0.22rem 0.55rem; border-radius:2px; backdrop-filter:blur(4px); z-index:5; pointer-events:none; }
+
+  .project-info { padding:1.3rem 1.5rem 1.5rem; }
+  .project-tools { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.65rem; }
+  .tool-tag { font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.18rem 0.55rem; background:var(--lavender-pale); color:var(--dark-gray); border-radius:2px; }
+  .tool-tag.green { background:var(--mint-light); }
+  .tool-tag.dark { background:var(--charcoal); color:var(--cream); }
+  .tool-tag.gold { background:linear-gradient(135deg,#c9a84c,#e8c97a); color:#1a1200; }
+  .tool-tag.teal { background:#d0f0ec; color:#0a4a42; }
+  .tool-tag.peach { background:var(--peach-light); color:#7a3a20; }
+  .tool-tag.rose { background:var(--rose-light); color:#7a2040; }
+  .project-info h4 { font-family:var(--font-display); font-size:1.25rem; font-weight:400; margin-bottom:0.4rem; line-height:1.2; }
+  .project-info p { font-size:0.86rem; color:var(--mid-gray); line-height:1.62; }
+  .project-link { display:inline-flex; align-items:center; gap:0.4rem; margin-top:0.9rem; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); text-decoration:none; border-bottom:1px solid var(--black); padding-bottom:1px; transition:gap 0.2s; }
+  .project-link:hover { gap:0.7rem; }
+
+  /* GALLERY */
+  .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+  .gallery-item { aspect-ratio:3/4; border-radius:4px; overflow:hidden; position:relative; cursor:pointer; transition:transform 0.3s; }
+  .gallery-item:hover { transform:scale(1.02); }
+  .gallery-item:nth-child(2) { margin-top:2rem; }
+  .gallery-item:nth-child(4) { margin-top:-2rem; }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; }
+  .gi-bg-1 { background:linear-gradient(160deg,#1a0533 0%,#6b2fa0 60%,#e8a0d0 100%); }
+  .gi-bg-2 { background:linear-gradient(160deg,#0d1b2a 0%,#1e3a5f 60%,#4a90d9 100%); }
+  .gi-bg-3 { background:linear-gradient(160deg,#1a2a0d 0%,#2d5a1b 60%,#7ac142 100%); }
+  .gi-bg-4 { background:linear-gradient(160deg,#2a0d0d 0%,#7a1b1b 60%,#e85c5c 100%); }
+  .gallery-overlay { position:absolute; inset:0; background:rgba(0,0,0,0); display:flex; align-items:flex-end; padding:1.1rem; transition:background 0.3s; }
+  .gallery-item:hover .gallery-overlay { background:rgba(0,0,0,0.5); }
+  .gallery-label { font-family:var(--font-body); font-size:0.8rem; color:white; opacity:0; transform:translateY(8px); transition:all 0.3s; font-weight:500; }
+  .gallery-item:hover .gallery-label { opacity:1; transform:translateY(0); }
+
+  /* COLOURED SECTION BANDS */
+  #projects { background: linear-gradient(180deg, var(--cream) 0%, #f8f3fd 40%, var(--cream) 70%, #f0faf8 100%); }
+
+  /* PDF */
+  #brand { background: linear-gradient(135deg, var(--lavender-pale) 0%, var(--mint-light) 50%, var(--peach-light) 100%); }
+  .pdf-wrapper { width:100%; height:700px; border-radius:8px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.12); border:1px solid var(--border); position:relative; }
+  .pdf-wrapper iframe { width:100%; height:100%; border:none; display:block; }
+  .pdf-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; }
+  .pdf-open-link { font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); text-decoration:none; border-bottom:1px solid var(--black); padding-bottom:1px; transition:gap 0.2s; display:inline-flex; align-items:center; gap:0.4rem; }
+  .pdf-open-link:hover { gap:0.7rem; }
+  .brand-note { font-size:0.88rem; color:var(--mid-gray); line-height:1.7; margin-bottom:1.8rem; padding:1rem 1.2rem; background:rgba(255,255,255,0.6); border:1px solid var(--border); border-radius:6px; border-left:3px solid var(--lavender); }
+
+  /* FLOATING COLOUR CARDS — between sections */
+  .colour-band { display:flex; gap:0.6rem; overflow:hidden; padding:2rem 3rem; position:relative; z-index:1; }
+  .colour-band-pill { flex:1; height:6px; border-radius:20px; animation:pillPulse 3s ease-in-out infinite; }
+  .colour-band-pill:nth-child(1) { background:var(--lavender); animation-delay:0s; }
+  .colour-band-pill:nth-child(2) { background:var(--mint); animation-delay:0.3s; }
+  .colour-band-pill:nth-child(3) { background:var(--peach); animation-delay:0.6s; }
+  .colour-band-pill:nth-child(4) { background:var(--rose); animation-delay:0.9s; }
+  .colour-band-pill:nth-child(5) { background:var(--gold); animation-delay:1.2s; }
+  .colour-band-pill:nth-child(6) { background:var(--sky); animation-delay:1.5s; }
+  @keyframes pillPulse { 0%,100%{opacity:0.5;transform:scaleY(1);} 50%{opacity:1;transform:scaleY(1.8);} }
+
+  /* CONTACT */
+  #contact { background: linear-gradient(135deg, #0d0d0d 0%, #1a1230 50%, #0d0d0d 100%); color: var(--cream); text-align: center; padding: 8rem 3rem; }
+  #contact .section-label { color:rgba(255,255,255,0.4); }
+  #contact .section-title { color:var(--cream); }
+  #contact .section-title em { color:rgba(255,255,255,0.5); }
+  .contact-tagline { font-size:1rem; color:rgba(255,255,255,0.55); max-width:480px; margin:0 auto 3.5rem; line-height:1.7; }
+  .contact-cards { display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; margin-bottom:4rem; }
+  .contact-card { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:1.8rem 2.5rem; text-align:center; transition:all 0.3s; text-decoration:none; color:var(--cream); min-width:200px; }
+  .contact-card:hover { background:rgba(200,184,232,0.12); border-color:var(--lavender); transform:translateY(-4px); box-shadow:0 10px 40px rgba(200,184,232,0.15); }
+  .contact-card-icon { font-size:1.5rem; margin-bottom:0.8rem; }
+  .contact-card-label { font-family:var(--font-mono); font-size:0.63rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:0.4rem; }
+  .contact-card-value { font-size:0.88rem; color:rgba(255,255,255,0.8); }
+  .contact-note { font-family:var(--font-mono); font-size:0.7rem; color:rgba(255,255,255,0.25); letter-spacing:0.1em; }
+
+  /* FOOTER */
+  footer { background:#080808; padding:1.8rem 3rem; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.05); position:relative; z-index:1; }
+  footer span { font-family:var(--font-mono); font-size:0.68rem; color:rgba(255,255,255,0.2); letter-spacing:0.08em; }
+
+  /* ANIMATIONS */
+  .fade-up { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease,transform 0.7s ease; }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+
+  /* SHIMMER on section titles */
+  @keyframes shimmer { 0%{background-position:-200% center;} 100%{background-position:200% center;} }
+
+  /* MOBILE */
+  @media (max-width:1000px) {
+    nav { padding:1rem 1.5rem; }
+    .nav-links { display:none; }
+    section { padding:4rem 1.5rem; }
+    .hero-split { grid-template-columns:1fr; min-height:auto; }
+    .hero-left { padding:3rem 0 2rem; }
+    .hero-right { border-left:none; border-top:1px solid var(--border); padding:2.5rem 1.5rem; }
+    .photo-frame { max-height:280px; }
+    .projects-grid.wide,.projects-grid.three { grid-template-columns:1fr; }
+    .project-card.featured { grid-column:span 1; }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .gallery-item:nth-child(2),.gallery-item:nth-child(4) { margin-top:0; }
+    .contact-cards { flex-direction:column; align-items:center; }
+    footer { flex-direction:column; gap:0.5rem; text-align:center; }
+    .divider { margin:0 1.5rem; }
+    .strengths-mini { grid-template-columns:1fr; }
+    .pdf-wrapper { height:420px; }
+    .reel-embed { height:190px; }
+    .colour-band { padding:1.5rem; }
+  }
+  @media (max-width:580px) {
+    .projects-grid { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .pdf-wrapper { height:320px; }
+    .reel-embed { height:160px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND ORBS -->
+<div class="orb" style="width:600px;height:600px;background:radial-gradient(circle,rgba(200,184,232,0.18),transparent 70%);top:-100px;right:-100px;animation-duration:15s;"></div>
+<div class="orb" style="width:500px;height:500px;background:radial-gradient(circle,rgba(178,221,212,0.15),transparent 70%);bottom:20%;left:-150px;animation-duration:20s;animation-delay:-7s;"></div>
+<div class="orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(245,201,179,0.12),transparent 70%);top:50%;right:10%;animation-duration:18s;animation-delay:-4s;"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Kayelvili <span>A/P T.</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero">About Me</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-dot"></div>
+  <div class="hero-bg-dot2"></div>
+  <div class="container">
+    <div class="hero-split">
+
+      <div class="hero-left">
+        <div class="hero-eyebrow">Portfolio 2026</div>
+        <h1 class="hero-name">Kayelvili<br><em>A/P Thambiraja</em></h1>
+        <p class="hero-title">Multimedia Designer / Creative Media Student</p>
+        <div class="tag-row">
+          <span class="tag-pill">Motion Graphics</span>
+          <span class="tag-pill mint">Video Editing</span>
+          <span class="tag-pill peach">UI/UX Design</span>
+          <span class="tag-pill mint">Branding</span>
+          <span class="tag-pill">Creative Media</span>
+        </div>
+
+        <div class="bio-card">
+          <p>
+            Hi, I'm <strong>Kayelvili A/P Thambiraja</strong>, a Multimedia Design student pursuing a
+            <strong>Bachelor's Degree in Multimedia (Hons)</strong>. I specialise in motion graphics,
+            video editing, and creative media, while also focusing on UI/UX design and branding.<br><br>
+            I enjoy bringing ideas to life through a combination of visuals, sound, and storytelling,
+            creating engaging and meaningful user experiences. My work extends beyond content creation
+            into designing intuitive user interfaces and developing cohesive brand identities that
+            connect with audiences.<br><br>
+            I am currently seeking <strong>internship opportunities</strong> in multimedia production,
+            motion design, UI/UX design, and digital media, where I can contribute creatively while
+            continuing to grow my skills in both design and user experience.
+          </p>
+        </div>
+
+        <span class="skill-row-label">Multimedia &amp; Motion</span>
+        <div class="skill-row">
+          <span class="skill-chip purple">Video Editing (Premiere Pro)</span>
+          <span class="skill-chip purple">Motion Graphics (After Effects)</span>
+          <span class="skill-chip purple">Audio Editing &amp; Sync</span>
+          <span class="skill-chip purple">Visual Storytelling</span>
+          <span class="skill-chip purple">Game Design (GDevelop)</span>
+        </div>
+
+        <span class="skill-row-label">Design &amp; Creative</span>
+        <div class="skill-row">
+          <span class="skill-chip teal">Typography</span>
+          <span class="skill-chip teal">Color Theory</span>
+          <span class="skill-chip teal">Concept Development</span>
+          <span class="skill-chip teal">Brand Strategy</span>
+          <span class="skill-chip teal">UI/UX Fundamentals</span>
+        </div>
+
+        <span class="skill-row-label">Web &amp; UI</span>
+        <div class="skill-row">
+          <span class="skill-chip peach">HTML &amp; CSS</span>
+          <span class="skill-chip peach">Adobe Dreamweaver</span>
+          <span class="skill-chip peach">Wireframing</span>
+          <span class="skill-chip peach">Responsive Design</span>
+        </div>
+
+        <span class="skill-row-label">Tools I Use</span>
+        <div class="tools-grid">
+          <span class="tool-chip">Canva</span>
+          <span class="tool-chip">InShot</span>
+          <span class="tool-chip">CapCut</span>
+          <span class="tool-chip">Veed AI</span>
+          <span class="tool-chip">Premiere Pro <span class="lvl">beginner</span></span>
+          <span class="tool-chip">After Effects <span class="lvl">beginner</span></span>
+          <span class="tool-chip">Adobe Lightroom <span class="lvl">beginner</span></span>
+          <span class="tool-chip">Dreamweaver <span class="lvl">beginner</span></span>
+          <span class="tool-chip">Blender <span class="lvl">beginner</span></span>
+          <span class="tool-chip">GDevelop</span>
+          <span class="tool-chip">MS Word</span>
+          <span class="tool-chip">MS PowerPoint</span>
+          <span class="tool-chip">MS Excel</span>
+        </div>
+
+        <span class="skill-row-label">Personal Strengths</span>
+        <div class="strengths-mini">
+          <span class="str-item">Creative thinking &amp; ideation</span>
+          <span class="str-item">Strong attention to detail</span>
+          <span class="str-item">Good communication skills</span>
+          <span class="str-item">Team collaboration</span>
+          <span class="str-item">Problem-solving mindset</span>
+          <span class="str-item">Adaptability &amp; willingness to learn</span>
+        </div>
+
+        <span class="skill-row-label">Open to Internships In</span>
+        <div class="int-tags">
+          <span class="int-tag">Multimedia Production</span>
+          <span class="int-tag">Motion Graphics</span>
+          <span class="int-tag">Video Editing</span>
+          <span class="int-tag">Digital Media Design</span>
+          <span class="int-tag">UI/UX Design</span>
+          <span class="int-tag">Branding &amp; Strategy</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="#contact" class="btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="hero-right">
+        <div class="photo-frame">
+          <img
+            src="https://drive.google.com/thumbnail?id=1G0VqSF995-6s2D_LxGaD0XSntThTS4-9&sz=w800"
+            alt="Kayelvili A/P Thambiraja"
+            loading="eager"
+          >
+        </div>
+
+        <div class="reel-card">
+          <div class="reel-embed">
+            <iframe
+              src="https://drive.google.com/file/d/1yoVsLlf_TmszD_wGkbQK9Y0QW-nr3zXk/preview"
+              allow="autoplay"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="reel-info">
+            <span>HIGHLIGHT REEL 2026</span>
+            <span style="display:flex;align-items:center;gap:5px;">
+              <div class="reel-dot"></div>
+              <span style="font-size:0.6rem;color:#888;">Film Montage</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="location-strip">
+          <div class="loc-dot"></div>
+          Malaysia · Available for Internships
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COLOUR BAND -->
+<div class="colour-band">
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">Projects &amp; <em>Creative Work</em></h2>
+
+    <!-- MOTION & VIDEO -->
+    <div class="cat-heading">
+      <h3>Motion &amp; Video</h3>
+      <div class="cat-line"></div>
+      <span class="cat-badge badge-lavender">After Effects · Premiere Pro</span>
+    </div>
+
+    <div class="projects-grid fade-up">
+      <!-- Film Montage — FEATURED (big) -->
+      <div class="project-card featured">
+        <div class="video-thumb vt-bg-2">
+          <iframe data-src="https://drive.google.com/file/d/1yoVsLlf_TmszD_wGkbQK9Y0QW-nr3zXk/preview" allow="autoplay" allowfullscreen></iframe>
+          <div class="vt-overlay"></div>
+          <div class="vt-thumb-overlay" onclick="playVideo(this)">
+            <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1yoVsLlf_TmszD_wGkbQK9Y0QW-nr3zXk&sz=w800" alt="" onerror="this.style.display='none'">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          </div>
+          <span class="vt-label">Film Montage</span>
+        </div>
+        <div class="project-info">
+          <div class="project-tools">
+            <span class="tool-tag">Premiere Pro</span><span class="tool-tag">After Effects</span><span class="tool-tag">Motion Design</span><span class="tool-tag">Color Grading</span>
+          </div>
+          <h4>Film Montage Video</h4>
+          <p>A cinematic montage exploring narrative through visual rhythm. Crafted with thoughtful pacing, colour grading in Premiere Pro, and After Effects motion design elements to evoke emotion and atmosphere across every frame.</p>
+          <a href="https://drive.google.com/file/d/1yoVsLlf_TmszD_wGkbQK9Y0QW-nr3zXk/view" target="_blank" class="project-link">Watch project →</a>
+        </div>
+      </div>
+
+      <!-- Collage Animation -->
+      <div class="project-card">
+        <div class="video-thumb vt-bg-1">
+          <iframe data-src="https://drive.google.com/file/d/1Tf5M9MEBiMjURFzJuVskrPpY75dTkJ82/preview" allow="autoplay" allowfullscreen></iframe>
+          <div class="vt-overlay"></div>
+          <div class="vt-thumb-overlay" onclick="playVideo(this)">
+            <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1Tf5M9MEBiMjURFzJuVskrPpY75dTkJ82&sz=w800" alt="" onerror="this.style.display='none'">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          </div>
+          <span class="vt-label">Collage Animation</span>
+        </div>
+        <div class="project-info">
+          <div class="project-tools">
+            <span class="tool-tag">After Effects</span><span class="tool-tag">Photoshop</span><span class="tool-tag">Motion Design</span><span class="tool-tag">Typography</span>
+          </div>
+          <h4>Collage Animation</h4>
+          <p>A layered motion design piece combining photography, textures, and kinetic elements to create a visually rich animated collage. Built in After Effects using custom expressions, puppet tools, and typographic motion to tell a story through movement.</p>
+          <a href="https://drive.google.com/file/d/1Tf5M9MEBiMjURFzJuVskrPpY75dTkJ82/view" target="_blank" class="project-link">Watch project →</a>
+        </div>
+      </div>
+
+      <!-- Kinetic Typography -->
+      <div class="project-card">
+        <div class="video-thumb vt-bg-3">
+          <iframe data-src="https://drive.google.com/file/d/1lOvDSck7k1VvxIOH4OdniIRMx0hTw9k7/preview" allow="autoplay" allowfullscreen></iframe>
+          <div class="vt-overlay"></div>
+          <div class="vt-thumb-overlay" onclick="playVideo(this)">
+            <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1lOvDSck7k1VvxIOH4OdniIRMx0hTw9k7&sz=w800" alt="" onerror="this.style.display='none'">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          </div>
+          <span class="vt-label">Kinetic Typography</span>
+        </div>
+        <div class="project-info">
+          <div class="project-tools">
+            <span class="tool-tag">After Effects</span><span class="tool-tag">Motion Design</span><span class="tool-tag">Typography</span><span class="tool-tag">Sound Sync</span>
+          </div>
+          <h4>Kinetic Typography Video</h4>
+          <p>Song-based kinetic type animation where every letter, word, and phrase moves in sync with the music's beat and emotion. A fusion of typography, precise timing, and motion design crafted entirely in After Effects.</p>
+          <a href="https://drive.google.com/file/d/1lOvDSck7k1VvxIOH4OdniIRMx0hTw9k7/view" target="_blank" class="project-link">Watch project →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Mockups -->
+    <div style="margin-top:2rem;">
+      <div class="cat-note">
+        <strong>Advertisement Mockups</strong> — A themed campaign series created in Canva and enhanced with Adobe Lightroom. Each ad is designed around a cohesive seasonal beach theme, tailored to different marketing objectives: from single product promotions to dual-product seasonal boosts and new product launches.
+      </div>
+      <div class="projects-grid three fade-up">
+        <div class="project-card">
+          <div class="video-thumb vt-bg-4" style="aspect-ratio:9/16;">
+            <iframe data-src="https://drive.google.com/file/d/1pa0RsQZnFBD6Zp1El-Tza1_GmxfG6JbO/preview" allow="autoplay" allowfullscreen></iframe>
+            <div class="vt-overlay"></div>
+            <div class="vt-thumb-overlay" onclick="playVideo(this)">
+              <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1pa0RsQZnFBD6Zp1El-Tza1_GmxfG6JbO&sz=w800" alt="" onerror="this.style.display='none'">
+              <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <span class="vt-label">Ad Style 01</span>
+          </div>
+          <div class="project-info">
+            <div class="project-tools"><span class="tool-tag">Canva</span><span class="tool-tag green">Lightroom</span></div>
+            <h4>Advertisement — Style 1</h4>
+            <p>A refreshing, vibrant single-product ad highlighting a promotional sale. Designed with bold typography and clean visuals to drive attention and conversions.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="video-thumb vt-bg-5" style="aspect-ratio:9/16;">
+            <iframe data-src="https://drive.google.com/file/d/14I-tp2C63UXWXn6Jq0i5yo5hU1PavOER/preview" allow="autoplay" allowfullscreen></iframe>
+            <div class="vt-overlay"></div>
+            <div class="vt-thumb-overlay" onclick="playVideo(this)">
+              <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=14I-tp2C63UXWXn6Jq0i5yo5hU1PavOER&sz=w800" alt="" onerror="this.style.display='none'">
+              <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <span class="vt-label">Ad Style 02</span>
+          </div>
+          <div class="project-info">
+            <div class="project-tools"><span class="tool-tag">Canva</span><span class="tool-tag green">Lightroom</span></div>
+            <h4>Advertisement — Style 2</h4>
+            <p>A dual-product seasonal ad designed to boost sales by leveraging a consistent beach theme. Showcases two products cohesively while maintaining brand harmony throughout the campaign.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="video-thumb vt-bg-6" style="aspect-ratio:9/16;">
+            <iframe data-src="https://drive.google.com/file/d/1OAgSySsSneJvedITFCFJlbgxG5hmLmKG/preview" allow="autoplay" allowfullscreen></iframe>
+            <div class="vt-overlay"></div>
+            <div class="vt-thumb-overlay" onclick="playVideo(this)">
+              <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1OAgSySsSneJvedITFCFJlbgxG5hmLmKG&sz=w800" alt="" onerror="this.style.display='none'">
+              <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <span class="vt-label">Ad Style 03</span>
+          </div>
+          <div class="project-info">
+            <div class="project-tools"><span class="tool-tag">Canva</span><span class="tool-tag green">Lightroom</span></div>
+            <h4>Advertisement — Style 3</h4>
+            <p>A new product launch ad with a fresh, minimal aesthetic. Designed to introduce a new product to the market with strong visual impact while staying true to the seasonal brand theme.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIO & EDITING -->
+    <div class="cat-heading" style="margin-top:5rem;">
+      <h3>Audio &amp; Editing</h3>
+      <div class="cat-line"></div>
+      <span class="cat-badge badge-mint">Premiere Pro · Veed AI</span>
+    </div>
+    <div class="projects-grid fade-up">
+      <div class="project-card featured">
+        <div class="video-thumb vt-bg-2">
+          <iframe data-src="https://drive.google.com/file/d/1lK5iqeRWMBz_dIfdSoacaPuOQDZ1zvg6/preview" allow="autoplay" allowfullscreen></iframe>
+          <div class="vt-overlay"></div>
+          <div class="vt-thumb-overlay" onclick="playVideo(this)">
+            <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1lK5iqeRWMBz_dIfdSoacaPuOQDZ1zvg6&sz=w800" alt="" onerror="this.style.display='none'">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          </div>
+          <span class="vt-label">Audio-Video Sync</span>
+          <div style="position:absolute;bottom:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:center;gap:2px;padding:0 1rem;z-index:6;">
+            <div id="waveform"></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-tools">
+            <span class="tool-tag">Premiere Pro</span><span class="tool-tag green">Veed AI</span><span class="tool-tag">Sound Design</span><span class="tool-tag">Color Enhancement</span>
+          </div>
+          <h4>Audio-Video Sync Production</h4>
+          <p>Originally a mute video, this project was transformed into a cinematic experience through creative audio layering — adding ambient sounds, narrative audio cues, and background score to build an engaging storyline. Adobe Premiere Pro was used to enhance lighting, colour grade the footage, and refine the visual quality. Veed AI was then utilised to intelligently trim, clean, and balance the audio track — demonstrating the ability to blend traditional editing craft with today's most in-demand AI production tools.</p>
+          <a href="https://drive.google.com/file/d/1lK5iqeRWMBz_dIfdSoacaPuOQDZ1zvg6/view" target="_blank" class="project-link">Watch project →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEB & INTERACTIVE -->
+    <div class="cat-heading" style="margin-top:5rem;">
+      <h3>Web &amp; Interactive</h3>
+      <div class="cat-line"></div>
+      <span class="cat-badge badge-peach">Dreamweaver · HTML · CSS</span>
+    </div>
+    <div class="projects-grid fade-up" style="grid-template-columns:1fr;">
+      <div class="project-card">
+        <div class="video-thumb vt-bg-7" style="aspect-ratio:16/8;">
+          <iframe data-src="https://drive.google.com/file/d/1KDd9vf-JZYw85XaTpiS0oMP_t12n52lx/preview" allow="autoplay" allowfullscreen></iframe>
+          <div class="vt-overlay"></div>
+          <div class="vt-thumb-overlay" onclick="playVideo(this)">
+            <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1KDd9vf-JZYw85XaTpiS0oMP_t12n52lx&sz=w800" alt="" onerror="this.style.display='none'">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          </div>
+          <span class="vt-label">▶ Website Demo Walkthrough</span>
+        </div>
+        <div class="project-info">
+          <div class="project-tools">
+            <span class="tool-tag">Adobe Dreamweaver</span><span class="tool-tag green">HTML5</span><span class="tool-tag green">CSS3</span><span class="tool-tag">UI Design</span>
+          </div>
+          <h4>Makeup Brand Catalogue Website</h4>
+          <p>A makeup brand catalogue website developed using Adobe Dreamweaver, showcasing responsive layout design, basic animations, and user interface structure. Currently presented as a computer-based prototype, demonstrating front-end fundamentals combined with thoughtful visual design for a beauty-focused brand experience.</p>
+          <a href="https://drive.google.com/file/d/1KDd9vf-JZYw85XaTpiS0oMP_t12n52lx/view" target="_blank" class="project-link">Watch demo →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME DEVELOPMENT -->
+    <div class="cat-heading" style="margin-top:5rem;">
+      <h3>Game Development</h3>
+      <div class="cat-line"></div>
+      <span class="cat-badge badge-dark">GDevelop · Sound Design</span>
+    </div>
+    <div class="projects-grid fade-up" style="grid-template-columns:1fr;">
+      <div class="project-card">
+        <div class="video-thumb vt-bg-8" style="aspect-ratio:16/8;">
+          <iframe data-src="https://drive.google.com/file/d/1cqYIjVMRZ38YWTunvgQjzy-g0sth3aCB/preview" allow="autoplay" allowfullscreen></iframe>
+          <div class="vt-overlay"></div>
+          <div class="vt-thumb-overlay" onclick="playVideo(this)">
+            <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1cqYIjVMRZ38YWTunvgQjzy-g0sth3aCB&sz=w800" alt="" onerror="this.style.display='none'">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          </div>
+          <span class="vt-label">▶ Game Production Video</span>
+        </div>
+        <div class="project-info">
+          <div class="project-tools">
+            <span class="tool-tag dark">GDevelop</span><span class="tool-tag">Game Design</span><span class="tool-tag green">Sound Effects</span><span class="tool-tag">Interactive Media</span>
+          </div>
+          <h4>2D Game Production</h4>
+          <p>A fully playable 2D game built from scratch using GDevelop, a no-code visual game engine. Designed with original game mechanics, interactive level logic, and custom sound effects to create an immersive gameplay experience. This project showcases an understanding of interactive media design, event-driven programming, and the importance of audio-visual feedback in user engagement.</p>
+          <a href="https://drive.google.com/file/d/1cqYIjVMRZ38YWTunvgQjzy-g0sth3aCB/view" target="_blank" class="project-link">Watch project →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANIMATION DESIGN -->
+    <div class="cat-heading" style="margin-top:5rem;">
+      <h3>Animation Design</h3>
+      <div class="cat-line"></div>
+      <span class="cat-badge badge-rose">2D Animation · AI-Assisted</span>
+    </div>
+    <div class="projects-grid fade-up">
+      <div class="project-card featured">
+        <div class="video-thumb vt-bg-1" style="aspect-ratio:16/7;">
+          <iframe data-src="https://drive.google.com/file/d/1FyeiNYzpz9UM2cyi4XkmmjFQ-XRGkiSm/preview" allow="autoplay" allowfullscreen></iframe>
+          <div class="vt-overlay"></div>
+          <div class="vt-thumb-overlay" onclick="playVideo(this)">
+            <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1FyeiNYzpz9UM2cyi4XkmmjFQ-XRGkiSm&sz=w800" alt="" onerror="this.style.display='none'">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          </div>
+          <span class="vt-label">▶ 2D Animation</span>
+        </div>
+        <div class="project-info">
+          <div class="project-tools">
+            <span class="tool-tag">Storyboarding</span><span class="tool-tag">Character Design</span><span class="tool-tag green">AI Animation</span><span class="tool-tag">2D Motion</span>
+          </div>
+          <h4>2D Animation — Short Reel</h4>
+          <p>This animation began with hand-sketched storyboards and carefully selected character designs — building the narrative foundation before a single frame was animated. The storyline and characters were then brought to life using AI-assisted animation tools, blending traditional creative direction with cutting-edge generative techniques. The result is a polished short reel that reflects both artistic vision and modern production workflow.</p>
+          <a href="https://drive.google.com/file/d/1FyeiNYzpz9UM2cyi4XkmmjFQ-XRGkiSm/view" target="_blank" class="project-link">Watch animation →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         INTERACTIVE E-CONTENT & PRESENTATION DESIGN
+         ═══════════════════════════════════════════════════════ -->
+    <div class="cat-heading" style="margin-top:5rem;">
+      <h3>Interactive E-Content &amp; Presentation</h3>
+      <div class="cat-line"></div>
+      <span class="cat-badge badge-gold">PowerPoint · Interactive Design</span>
+    </div>
+
+    <div class="cat-note">
+      <strong>Interactive E-Content &amp; Presentation Design</strong> — A catalogue built in Microsoft PowerPoint, demonstrating the ability to transform static slides into an immersive, interactive experience. This project uses hyperlinked navigation, 3D elements, animated transitions, and visual storytelling to create mockup e-content that functions like a real interactive catalogue.
+    </div>
+
+    <div class="projects-grid fade-up" style="grid-template-columns:1fr;">
+
+      <!-- Interactive E-Content Catalogue — SINGLE PROJECT, FULL WIDTH -->
+      <div class="project-card">
+        <div class="video-thumb vt-bg-econtent" style="aspect-ratio:16/8;">
+          <iframe data-src="https://drive.google.com/file/d/1C5DJL4nHg6cyeljB4WPh__BKEEdXyDpg/preview" allow="autoplay" allowfullscreen></iframe>
+          <div class="vt-overlay"></div>
+          <div class="vt-thumb-overlay" onclick="playVideo(this)">
+            <img class="vt-thumb-img" src="https://drive.google.com/thumbnail?id=1C5DJL4nHg6cyeljB4WPh__BKEEdXyDpg&sz=w800" alt="" onerror="this.style.display='none'">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          </div>
+          <span class="vt-label">▶ Interactive E-Content Catalogue</span>
+        </div>
+        <div class="project-info">
+          <div class="project-tools">
+            <span class="tool-tag gold">MS PowerPoint</span>
+            <span class="tool-tag teal">Interactive Design</span>
+            <span class="tool-tag">E-Content</span>
+            <span class="tool-tag green">Visual Storytelling</span>
+            <span class="tool-tag">Brand Layout</span>
+          </div>
+          <h4>Interactive Travel Agency E-Content Catalogue</h4>
+          <p>A fully interactive e-content catalogue built as a travel agency mockup using Microsoft PowerPoint. Designed with hyperlinked navigation, animated transitions, and a cohesive brand identity to simulate the feel of a digital catalogue that users can actually browse. Each slide spread features destination highlights, package details, and promotional content — structured to feel like a real interactive brochure rather than a traditional slide deck. This project demonstrates the ability to design engaging, clickable digital content without requiring web development tools.</p>
+          <a href="https://drive.google.com/file/d/1C5DJL4nHg6cyeljB4WPh__BKEEdXyDpg/view?usp=drive_link" target="_blank" class="project-link">View e-content →</a>
+        </div>
+      </div>
+
+    </div>
+    <!-- END INTERACTIVE E-CONTENT -->
+
+    <!-- CREATIVE WORKS -->
+    <div class="cat-heading" style="margin-top:5rem;">
+      <h3>Creative Works</h3>
+      <div class="cat-line"></div>
+      <span class="cat-badge badge-lavender">Photoshop · Canva · Digital Art</span>
+    </div>
+    <div class="gallery-grid fade-up">
+      <div class="gallery-item gi-bg-1">
+        <img src="https://drive.google.com/thumbnail?id=1y4YQNW1bP9Cb-1vv1kVavkgtQpwqgMaL&sz=w600" alt="Photoshop Movie Poster" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-label">Photoshop Movie Poster</span></div>
+      </div>
+      <div class="gallery-item gi-bg-2">
+        <img src="https://drive.google.com/thumbnail?id=108bvgsnUYVG38SLp0jKZgloQYJWQltEx&sz=w600" alt="Typography Portrait" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-label">Typography Portrait</span></div>
+      </div>
+      <div class="gallery-item gi-bg-3">
+        <img src="https://drive.google.com/thumbnail?id=15BDXBbPq7AvEmfmIzK1cxIH9xr7-6YL4&sz=w600" alt="AI + Digital Art Poster" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-label">AI + Digital Art Poster</span></div>
+      </div>
+      <div class="gallery-item gi-bg-4">
+        <img src="https://drive.google.com/thumbnail?id=1t-qubnRHPvJs7E0lRrYLhINrs1fXWIrD&sz=w600" alt="Brand Advertisement" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-label">Brand Advertisement</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COLOUR BAND -->
+<div class="colour-band">
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BRAND STRATEGY PDF -->
+<section id="brand">
+  <div class="container">
+    <div class="section-label">Strategy &amp; Branding</div>
+    <h2 class="section-title">Brand Strategy &amp; <em>Proposal</em></h2>
+    <div class="brand-note">
+      A comprehensive brand strategy and proposal document developed for a real brand brief. This work demonstrates the ability to think beyond visuals — conducting market research, defining target audiences, crafting brand positioning, and presenting a cohesive creative direction. Scroll through the full proposal below.
+    </div>
+    <div class="pdf-header">
+      <div>
+        <div class="section-label" style="margin-bottom:0.2rem;">Scrollable PDF Document</div>
+        <p style="font-size:0.85rem;color:var(--mid-gray);">View the full brand strategy proposal below</p>
+      </div>
+      <a href="https://drive.google.com/file/d/16VIgeEiOkjxkQiRHGhv8JNQpVnWpxBWD/view" target="_blank" class="pdf-open-link">Open in Drive →</a>
+    </div>
+    <div class="pdf-wrapper fade-up">
+      <iframe src="https://drive.google.com/file/d/16VIgeEiOkjxkQiRHGhv8JNQpVnWpxBWD/preview" allow="autoplay" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- COLOUR BAND -->
+<div class="colour-band">
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+  <div class="colour-band-pill"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Get in <em>Touch</em></h2>
+    <p class="contact-tagline">Open to internship opportunities in multimedia production, motion design, UI/UX, and digital media. Let's create something meaningful together.</p>
+    <div class="contact-cards">
+      <a href="mailto:kayelvili22@gmail.com" class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-value">kayelvili22@gmail.com</div>
+      </a>
+      <a href="https://www.linkedin.com/in/kayelvili-thambiraja-a4b2103ab" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-card-icon">💼</div>
+        <div class="contact-card-label">LinkedIn</div>
+        <div class="contact-card-value">KAYELVILI THAMBIRAJA</div>
+      </a>
+    </div>
+    <p class="contact-note">📍 Malaysia · Available for Remote &amp; On-site Internships</p>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Kayelvili A/P Thambiraja</span>
+  <span>Multimedia Designer · Creative Media Student</span>
+  <span>Built with care · All work is original</span>
+</footer>
+
+<script>
+  function playVideo(overlay) {
+    const thumb = overlay.closest('.video-thumb');
+    const iframe = thumb.querySelector('iframe');
+    if (iframe.dataset.src) {
+      iframe.src = iframe.dataset.src;
+      iframe.removeAttribute('data-src');
+    }
+    iframe.classList.add('active');
+    overlay.classList.add('hidden');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.08)' : 'none';
+  });
+
+  const secs = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? '#0d0d0d' : '';
+    });
+  });
+
+  /* Animated waveform */
+  const wv = document.getElementById('waveform');
+  if (wv) {
+    wv.style.cssText = 'display:flex;align-items:center;gap:2px;height:28px;';
+    for (let i = 0; i < 38; i++) {
+      const bar = document.createElement('div');
+      const h = 4 + Math.random() * 20;
+      bar.style.cssText = `width:3px;height:${h}px;background:rgba(178,221,212,0.65);border-radius:2px;animation:waveAnim ${0.5+Math.random()}s ease-in-out infinite alternate;animation-delay:${i*0.04}s;`;
+      wv.appendChild(bar);
+    }
+    const s = document.createElement('style');
+    s.textContent = '@keyframes waveAnim{from{transform:scaleY(0.3)}to{transform:scaleY(1)}}';
+    document.head.appendChild(s);
+  }
+
+  /* Sparkle particles */
+  const colours = ['#c8b8e8','#b2ddd4','#f5c9b3','#f0b8c8','#e8c97a','#b8d8f0'];
+  const field = document.createElement('div');
+  field.className = 'sparkle-field';
+  document.body.prepend(field);
+  for (let i = 0; i < 28; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    const size = 4 + Math.random() * 8;
+    sp.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${20 + Math.random()*80}%;
+      background:${colours[Math.floor(Math.random()*colours.length)]};
+      animation-duration:${4 + Math.random()*6}s;
+      animation-delay:${Math.random()*8}s;
+    `;
+    field.appendChild(sp);
+  }
+
+  /* Cursor trail */
+  const trail = [];
+  const trailCount = 8;
+  for (let i = 0; i < trailCount; i++) {
+    const dot = document.createElement('div');
+    const size = 10 - i;
+    dot.style.cssText = `position:fixed;width:${size}px;height:${size}px;border-radius:50%;pointer-events:none;z-index:9999;transition:opacity 0.3s;opacity:${1 - i*0.1};background:${colours[i % colours.length]};mix-blend-mode:multiply;`;
+    document.body.appendChild(dot);
+    trail.push({ el: dot, x: 0, y: 0 });
+  }
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animTrail() {
+    let px = mx, py = my;
+    trail.forEach((t, i) => {
+      t.el.style.left = (px - 5) + 'px';
+      t.el.style.top = (py - 5) + 'px';
+      const next = trail[i + 1];
+      if (next) { px = (px + next.x) / 2; py = (py + next.y) / 2; }
+      t.x = px; t.y = py;
+    });
+    requestAnimationFrame(animTrail);
+  })();
+</script>
+</body>
+</html>
